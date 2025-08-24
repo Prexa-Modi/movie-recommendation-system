@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="details-wrapper">
+    <div class="movie-card">
+        <img src="{{ movie.Poster }}" alt="{{ movie.Title }}" class="poster">
+        <div class="info">
+            <h1 class="movie-title">{{ movie.Title }}</h1>
+            <p><strong>🎭 Genre:</strong> {{ movie.Genre }}</p>
+            <p><strong>🎬 Director:</strong> {{ movie.Director }}</p>
+            <p><strong>👥 Cast:</strong> {{ movie.Actors }}</p>
+            <p><strong>📅 Release Date:</strong> {{ movie.Released }}</p>
+            <p><strong>⭐ IMDb Rating:</strong> {{ movie.imdbRating }}/10</p>
+            <p><strong>📖 Plot:</strong> {{ movie.Plot }}</p>
+           <br><br>
+            <div class="back-btn-container">
+                <a href="{% url 'index' %}" class="back-button">⬅ Back to Home</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    body {
+        background-color: #141414;
+        color: white;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .details-wrapper {
+        display: flex;
+        justify-content: center;
+        padding: 40px;
+    }
+
+    .movie-card {
+        background-color: #1c1c1c;
+        display: flex;
+        gap: 30px;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 0 20px rgba(255, 255, 255, 0.05);
+        flex-wrap: wrap;
+        max-width: 1000px;
+    }
+
+    .poster {
+        width: 300px;
+        border-radius: 12px;
+        box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+    }
+
+    .info {
+        flex: 1;
+        min-width: 300px;
+    }
+
+    .movie-title {
+        font-size: 36px;
+        margin-bottom: 15px;
+        color: #ffcc00;
+    }
+
+    .info p {
+        font-size: 16px;
+        margin-bottom: 10px;
+    }
+
+    .back-button {
+        background-color: #e50914;
+        padding: 12px 25px;
+        border-radius: 6px;
+        color: white;
+        text-decoration: none;
+        font-weight: bold;
+        transition: background 0.3s ease;
+    }
+
+    .back-button:hover {
+        background-color: #b2060f;
+    }
+</style>
+{% endblock %}
